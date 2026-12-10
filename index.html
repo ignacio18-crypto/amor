@@ -283,9 +283,43 @@
        para ganarle a los display de #menu, #recbar, #lock, .emo, etc. */
     .hide { display: none !important; }
     #introScreen.hide { display: none !important; }
+
+    /* CANDADO */
+    #candado { display:none; position:fixed; inset:0; z-index:99999; background:#0a0010; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; padding:1rem; text-align:center; touch-action:none; user-select:none; -webkit-user-select:none; }
+    body.locked { overflow:hidden; }
+    body.locked #candado { display:flex; }
+    body.locked > *:not(#candado):not(script) { display:none !important; }
+    #candado svg { width:min(60vw,220px); height:auto; filter:drop-shadow(0 0 25px rgba(255,215,0,0.35)); animation:candadoBob 3s ease-in-out infinite; }
+    @keyframes candadoBob { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-8px) rotate(2deg); } }
+    #candado p { font-family:'Caveat',cursive; font-size:2.1rem; color:#fff; text-shadow:0 0 18px rgba(255,255,255,0.35); }
+    #candado .pd { font-family:'Nunito',sans-serif; font-size:0.85rem; color:rgba(255,245,245,0.5); margin-top:-0.5rem; letter-spacing:0.5px; }
   </style>
 </head>
 <body>
+
+<!-- CANDADO -->
+<div id="candado">
+  <svg viewBox="0 0 210 250" xmlns="http://www.w3.org/2000/svg" aria-label="Candado cerrado con llave">
+    <defs>
+      <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#c9a227"/>
+      </linearGradient>
+    </defs>
+    <path d="M60 110 V72 a40 40 0 0 1 80 0 V110" fill="none" stroke="#b8b8c8" stroke-width="14" stroke-linecap="round"/>
+    <rect x="40" y="100" width="120" height="100" rx="14" fill="url(#oro)"/>
+    <circle cx="100" cy="142" r="11" fill="#1a1020"/>
+    <rect x="96" y="144" width="8" height="22" rx="3" fill="#1a1020"/>
+    <g stroke="#d9d9e6" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="104" y1="146" x2="168" y2="212"/>
+      <line x1="150" y1="194" x2="162" y2="182"/>
+      <line x1="140" y1="184" x2="150" y2="174"/>
+      <circle cx="178" cy="222" r="14"/>
+    </g>
+  </svg>
+  <p>Ya no hay más nada que leer 🔒</p>
+  <small class="pd">PD: "Este programador puso el corazón en este código, pero hoy le tocó dar un paso al costado. Gracias por haberce conectado ."
+</small>
+</div>
 
 <div class="bg-layer"></div>
 <div class="spider-string-deco"></div>
@@ -581,6 +615,12 @@
 </div>
 
 <script>
+  // ============================================
+  // CANDADO: true = candado puesto · false = página normal
+  // ============================================
+  const CANDADO_ACTIVO = true;
+  if (CANDADO_ACTIVO) document.body.classList.add('locked');
+
   // ============================================
   // CONFIGURACIÓN
   // ============================================
@@ -1105,6 +1145,7 @@
   // INIT
   // ============================================
   (function() {
+    if (CANDADO_ACTIVO) return;
     const s = sessionStorage.getItem(SESSION_KEY);
     if (s) {
       currentSession = JSON.parse(s);
